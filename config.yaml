@@ -1,0 +1,68 @@
+paths:
+  multihop_corpus: data/raw/multihop/corpus.json
+  multihop_queries: data/raw/multihop/MultiHopRAG.json
+  bbc_dir: data/raw/bbc
+  processed_dir: data/processed
+  index_dir: index
+  cache_dir: cache
+  results_dir: results
+  eval_dir: eval
+
+corpora:
+  - multihop
+  - bbc
+
+cleaning:
+  min_words: 50
+
+chunking:
+  chunk_size_words: 150
+  chunk_overlap_words: 30
+
+models:
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  reranker_model: cross-encoder/ms-marco-MiniLM-L6-v2
+  embedding_batch_size: 64
+
+index:
+  chroma_add_batch_size: 1000
+
+benchmark:
+  sample_seed: 42
+  queries_per_type: 50
+
+retrieval:
+  candidates_per_retriever: 30
+  rrf_k: 60
+  final_passages: 8
+
+llm:
+  model: claude-haiku-5-5
+  max_tokens: 8000
+  requests_per_minute: 50
+  max_attempts: 6
+  backoff_base_seconds: 2
+  backoff_max_seconds: 60
+  estimated_seconds_per_call: 6
+  effort:
+    baseline_answer: medium
+    router: low
+    query: low
+    grader: low
+    answer: medium
+    judge: low
+    question_generator: medium
+
+evaluation:
+  retrieval_k: 5
+  first_run_limit: 100
+
+agents:
+  max_grader_loops: 1
+  max_sub_questions: 4
+
+bbc_questions:
+  sample_seed: 7
+  single_document: 15
+  multi_document: 15
+  unanswerable: 10

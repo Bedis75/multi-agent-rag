@@ -1,0 +1,6 @@
+run_name,collection,system_a,system_b,question_type,n,only_a_correct,only_b_correct,both_correct,neither_correct,sign_test_p_value
+first-100,multihop,b2,multi_agent,comparison,25,0,8,10,7,0.007812
+first-100,multihop,b2,multi_agent,inference,25,0,3,20,2,0.25
+first-100,multihop,b2,multi_agent,null,25,0,0,25,0,1.0
+first-100,multihop,b2,multi_agent,temporal,25,1,4,10,10,0.375
+first-100,multihop,b2,multi_agent,all,100,1,15,65,19,0.000519

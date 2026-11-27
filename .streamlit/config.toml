@@ -1,0 +1,19 @@
+[server]
+# The file watcher crashes on PyTorch modules; we do not need live reload.
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# The app has its own controls (dark mode switch, settings bar), so Streamlit's menu is kept minimal.
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+# Starting theme (light). The dark mode switch in the app changes these colours at run time (app/theme.py).
+[theme]
+base = "light"
+primaryColor = "#1D4ED8"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F4F6"
+textColor = "#1F2328"

@@ -1,0 +1,9 @@
+.env
+data/
+index/
+cache/
+report/
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
